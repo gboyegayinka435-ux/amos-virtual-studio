@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amos Virtuals Studio</title>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI;}
+body{background:#0b0b0f;color:#fff;}
+
+/* NAV */
+nav{
+position:fixed;top:0;width:100%;
+background:rgba(10,10,15,0.7);
+backdrop-filter:blur(12px);
+display:flex;justify-content:space-between;
+padding:15px 20px;
+z-index:1000;
+}
+nav h2{color:#ffcc00;}
+nav a{color:#bbb;margin-left:10px;cursor:pointer;text-decoration:none;}
+
+/* HERO */
+header{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)),
+url('https://images.unsplash.com/photo-1492724441997-5dc865305da7');
+background-size:cover;
+background-position:center;
+}
+header h1{font-size:2.5rem;}
+header p{color:#ccc;margin-top:10px;}
+
+/* BUTTON */
+.btn{
+margin-top:20px;
+padding:12px 25px;
+background:linear-gradient(135deg,#ffcc00,#ff9900);
+color:#000;
+border-radius:30px;
+cursor:pointer;
+font-weight:600;
+}
+
+/* SECTIONS */
+section{
+padding:80px 15px;
+max-width:1100px;
+margin:auto;
+}
+
+/* GRID */
+.grid,.portfolio,.blog{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:15px;
+}
+
+.card,.post{
+background:rgba(255,255,255,0.05);
+padding:15px;
+border-radius:10px;
+}
+
+/* CONTACT */
+.contact{
+background:#111;
+padding:15px;
+border-radius:10px;
+}
+
+/* MODAL */
+.modal{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+justify-content:center;
+align-items:center;
+}
+.modal-content{
+background:#14141c;
+padding:20px;
+border-radius:10px;
+width:300px;
+}
+input,button{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+}
+
+/* DASHBOARD */
+#dashboard,#adminPanel{
+display:none;
+padding:80px 15px;
+max-width:500px;
+margin:auto;
+}
+
+/* CARD BOX */
+.cardBox{
+background:#111;
+padding:15px;
+margin-top:15px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.5);
+}
+
+/* ✅ FIXED IMAGE (IMPORTANT) */
+.cardBox img,
+.card img{
+width:100%;
+height:180px;           /* FIXED HEIGHT */
+object-fit:cover;       /* CROPS IMAGE PROPERLY */
+border-radius:10px;
+margin-top:10px;
+}
+
+/* ACTION BUTTONS */
+.actionBtn{
+margin-top:10px;
+padding:8px 10px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:12px;
+}
+.edit{background:#3498db;color:#fff;}
+.delete{background:#e74c3c;color:#fff;}
+.chat{background:#25D366;color:#fff;}
+
+/* WHATSAPP */
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+padding:15px;
+border-radius:50%;
+color:#fff;
+text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<h2>Amos Studio</h2>
+<div>
+<a href="#services">Services</a>
+<a href="#portfolio">Portfolio</a>
+<a href="#blog">Blog</a>
+<a onclick="openLogin()">Login</a>
+</div>
+</nav>
+
+<header>
+<h1>Amos Virtuals Studio</h1>
+<p>Creative SaaS Platform</p>
+<div class="btn" onclick="openLogin()">Access Dashboard</div>
+</header>
+
+<!-- SERVICES -->
+<section id="services">
+<h2>Services</h2>
+<div class="grid">
+<div class="card">Logo Design</div>
+<div class="card">Photo Editing</div>
+<div class="card">Branding</div>
+<div class="card">UI Design</div>
+</div>
+</section>
+
+<!-- PORTFOLIO (FIXED PROPERLY) -->
+<section id="portfolio">
+<h2>Portfolio</h2>
+<div class="portfolio">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d">
+<p>Logo Design</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1509343256512-d77a5cb3791b">
+<p>Brand Identity</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+<p>UI Design</p>
+</div>
+
+</div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+<h2>Blog</h2>
+<div class="blog">
+<div class="post">Design Tips</div>
+<div class="post">Branding Ideas</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section>
+<h2>Contact</h2>
+<div class="contact">
+<p>Email: gboyegayinka435@gmail.com</p>
+<p>Phone: +234 903 896 9193</p>
+</div>
+</section>
+
+<!-- LOGIN -->
+<div class="modal" id="loginModal">
+<div class="modal-content">
+<h3>Login</h3>
+<input id="user" placeholder="Email">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<button onclick="signup()">Sign Up</button>
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+<h2>User Dashboard</h2>
+
+<h3>Create Project</h3>
+<input id="projectName" placeholder="Title">
+<input id="projectDesc" placeholder="Description">
+<input type="file" id="projectImage">
+<button onclick="addProject()">Submit</button>
+
+<h3>Your Projects</h3>
+<div id="projects"></div>
+
+<button onclick="logout()">Logout</button>
+</div>
+
+<!-- ADMIN -->
+<div id="adminPanel">
+<h2>Admin Panel</h2>
+<div id="allProjects"></div>
+<button onclick="logout()">Logout</button>
+</div>
+
+<!-- WHATSAPP -->
+<a class="whatsapp" href="https://wa.me/2349021354218?text=Hello%20Amos%20I%20need%20a%20design">💬</a>
+
+<script>
+
+// FIREBASE
+const firebaseConfig = {
+apiKey:"AIza...",
+authDomain:"amos-virtuals-studios.firebaseapp.com",
+projectId:"amos-virtuals-studios",
+storageBucket:"amos-virtuals-studios.appspot.com"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth=firebase.auth();
+const db=firebase.firestore();
+const storage=firebase.storage();
+
+const adminEmail="gboyegayinka435@gmail.com";
+
+/* LOGIN */
+function login(){
+auth.signInWithEmailAndPassword(user.value,pass.value)
+.then(res=>{
+loginModal.style.display='none';
+document.querySelectorAll("header,nav").forEach(e=>e.style.display="none");
+
+if(res.user.email===adminEmail){
+adminPanel.style.display='block';
+loadAllProjects();
+}else{
+dashboard.style.display='block';
+loadProjects();
+}
+});
+}
+
+/* SIGNUP */
+function signup(){
+auth.createUserWithEmailAndPassword(user.value,pass.value);
+}
+
+/* ADD PROJECT */
+function addProject(){
+const file=projectImage.files[0];
+if(!file)return alert("Select image");
+
+const ref=storage.ref("projects/"+Date.now()+file.name);
+
+ref.put(file).then(snap=>{
+snap.ref.getDownloadURL().then(url=>{
+db.collection("projects").add({
+uid:auth.currentUser.uid,
+title:projectName.value,
+description:projectDesc.value,
+image:url,
+status:"Pending",
+created:new Date()
+}).then(loadProjects);
+});
+});
+}
+
+/* LOAD USER PROJECTS */
+function loadProjects(){
+projects.innerHTML="";
+db.collection("projects").where("uid","==",auth.currentUser.uid).get()
+.then(snap=>{
+snap.forEach(doc=>{
+const d=doc.data();
+
+projects.innerHTML+=`
+<div class="cardBox">
+<h4>${d.title}</h4>
+<p>${d.description}</p>
+<img src="${d.image}">
+<p>Status: ${d.status}</p>
+
+<button class="actionBtn edit" onclick="editProject('${doc.id}','${d.title}','${d.description}')">Edit</button>
+<button class="actionBtn delete" onclick="deleteProject('${doc.id}')">Delete</button>
+
+</div>
+`;
+});
+});
+}
+
+/* EDIT */
+function editProject(id,title,desc){
+let t=prompt("Edit title",title);
+let d=prompt("Edit desc",desc);
+
+if(t&&d){
+db.collection("projects").doc(id).update({
+title:t,
+description:d
+}).then(loadProjects);
+}
+}
+
+/* DELETE */
+function deleteProject(id){
+if(confirm("Delete project?")){
+db.collection("projects").doc(id).delete().then(loadProjects);
+}
+}
+
+/* ADMIN */
+function loadAllProjects(){
+allProjects.innerHTML="";
+db.collection("projects").get().then(snap=>{
+snap.forEach(doc=>{
+const d=doc.data();
+allProjects.innerHTML+=`
+<div class="cardBox">
+<h4>${d.title}</h4>
+<p>${d.description}</p>
+<img src="${d.image}">
+<p>${d.status}</p>
+</div>`;
+});
+});
+}
+
+/* LOGOUT */
+function logout(){auth.signOut();location.reload();}
+
+/* AUTO LOGIN */
+auth.onAuthStateChanged(user=>{
+if(user){
+document.querySelectorAll("header,nav").forEach(e=>e.style.display="none");
+
+if(user.email===adminEmail){
+adminPanel.style.display='block';
+loadAllProjects();
+}else{
+dashboard.style.display='block';
+loadProjects();
+}
+}
+});
+
+function openLogin(){loginModal.style.display='flex';}
+
+</script>
+
+</body>
